@@ -156,6 +156,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('sunradiance', 'serperior');
 		addMove('roastedpunch', 'emboar');
 		addMove('shellsplitter', 'samurott');
+		addMove('scout', 'watchog');
 		addMove('audiotherapy', 'audino');
 		addMove('tailormade', 'leavanny');
 		addMove('poisonwheel', 'scolipede');

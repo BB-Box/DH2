@@ -2231,7 +2231,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	watchog: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	lillipup: {
 		tier: "NoSign",

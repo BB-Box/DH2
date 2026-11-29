@@ -5896,6 +5896,43 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "self",
 		type: "Electric",
 	},
+	//Watchog
+	scout: {
+		num: 3163,
+		accuracy: 100,
+		basePower: 0,
+		category: "Status",
+		name: "Scout",
+		desc: "The user goes on a recon mission to clear the target's barriers and protections, as well as lower the target's Defense.",
+		shortDesc: "Goes first. Removes target's Protect, barriers & lowers Def. by 1.",
+		pp: 5,
+		priority: 2,
+		flags: {reflectable: 1, mirror: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Tidy Up", target);
+		},
+		breaksProtect: true,
+		onHit(target, source, move) {
+			let success = false;
+			//Scout will not work on a Substitute!
+			if (!target.volatiles['substitute'] || move.infiltrates) success = !!this.boost({def: -1});
+			const removeTarget = [
+				'reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist',
+			];
+			for (const targetCondition of removeTarget) {
+				if (target.side.removeSideCondition(targetCondition)) {
+					if (!removeAll.includes(targetCondition)) continue;
+					this.add('-sideend', target.side, this.dex.conditions.get(targetCondition).name, '[from] move: Scout', '[of] ' + source);
+					success = true;
+				}
+			}
+			return success;
+		},
+		secondary: null,
+		target: "normal",
+		type: "Normal",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
