@@ -2246,7 +2246,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	liepard: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	pansage: {
 		tier: "NoSign",

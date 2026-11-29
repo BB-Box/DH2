@@ -5933,6 +5933,46 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Normal",
 	},
+	//Liepard
+	treachery: {
+		num: 3164,
+		accuracy: 100,
+		basePower: 90,
+		category: "Physical",
+		name: "Treachery",
+		desc: "The user tricks its target and attacks from behind. This move cannot be blocked and is either physical or special—whichever will inflict more damage.",
+		shortDesc: "Becomes Special if more damaging. Ignores Protect.",
+		pp: 5,
+		priority: 0,
+		flags: {mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Dark Pulse", target); //No custom animation!
+		},
+		onModifyMove(move, pokemon, target) {
+			if (!target) return;
+			const atk = pokemon.getStat('atk', false, true);
+			const spa = pokemon.getStat('spa', false, true);
+			const def = target.getStat('def', false, true);
+			const spd = target.getStat('spd', false, true);
+			const physical = Math.floor(Math.floor(Math.floor(Math.floor(2 * pokemon.level / 5 + 2) * 90 * atk) / def) / 50);
+			const special = Math.floor(Math.floor(Math.floor(Math.floor(2 * pokemon.level / 5 + 2) * 90 * spa) / spd) / 50);
+			if (physical < special || (physical === special && this.random(2) === 0)) {
+				move.category = 'Special';
+			}
+		},
+		onHit(target, source, move) {
+			//Copied from Shell Side Arm btw
+			//"Shell Side Arm normally reveals its category via animation on cart, but doesn't play either custom animation against allies"
+			if (!source.isAlly(target)) this.hint(move.category + " Treachery");
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			if (!source.isAlly(target)) this.hint(move.category + " Treachery");
+		},
+		secondary: null,
+		target: "normal",
+		type: "Dark",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
