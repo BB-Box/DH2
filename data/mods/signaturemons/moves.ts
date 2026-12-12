@@ -6129,6 +6129,46 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "allySide",
 		type: "Flying",
 	},
+	//Krookodile
+	overrule: {
+		num: 3171,
+		accuracy: 100,
+		basePower: 80,
+		category: "Physical",
+		name: "Overrule",
+		desc: "The user steps on the target and suppresses it to make its move go last this turn.",
+		shortDesc: "Makes target move last if it did not move before the user.",
+		pp: 15,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Stomp", target);
+		},
+		onAfterHit(target, source, move) {
+			if (this.activePerHalf === 1) return; // No additional effect in singles
+			if (!move.hasSheerForce && target.hp) {
+				const action = this.queue.willMove(target);
+				if (!action) return;
+
+				action.order = 201;
+				this.add('-activate', target, 'move: Overrule');
+			}
+		},
+		onAfterSubDamage(target, source, move) {
+			if (this.activePerHalf === 1) return; // No additional effect in singles
+			if (!move.hasSheerForce && move.infiltrates && target.hp) { // On Sub damage: Additional effect only if move is affected be Infiltration
+				const action = this.queue.willMove(target);
+				if (!action) return;
+
+				action.order = 201;
+				this.add('-activate', target, 'move: Overrule');
+			}
+		},
+		secondary: {}, // Sheer Force-boosted
+		target: "normal",
+		type: "Dark",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

@@ -168,6 +168,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('poisonwheel', 'scolipede');
 		addMove('ridethewind', 'whimsicott');
 		addMove('sublimescent', 'lilligant');
+		addMove('overrule', 'krookodile');
 		addMove('burningwill', ['darmanitan', 'darmanitangalar']);
 		addMove('holdup', 'scrafty');
 		addMove('psychocrush', 'reuniclus');
