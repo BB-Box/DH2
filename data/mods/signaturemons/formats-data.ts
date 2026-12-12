@@ -2264,7 +2264,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	simipour: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	munna: {
 		tier: "NoSign",

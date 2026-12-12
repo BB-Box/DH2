@@ -6025,6 +6025,40 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "allAdjacentFoes",
 		type: "Fire",
 	},
+	//Simipour
+	coolstream: {
+		num: 3167,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Cool Stream",
+		desc: "The user launches a drizzle of clean water to heal both itself and its allies on the field. The water also washes away hazards such as Spikes from the user's side of the field.",
+		shortDesc: "Heal 25% HP to user and allies on field. Removes hazards on user's side.",
+		pp: 10,
+		priority: 0,
+		flags: {snatch: 1, heal: 1, bypasssub: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Life Dew", target);
+		},
+		heal: [1, 4],
+		onHit(target, source, move) {
+			let success = false;
+			const removeAll = [
+				'spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge',
+			];
+			for (const sideCondition of removeAll) {
+				if (source.side.removeSideCondition(sideCondition)) {
+					this.add('-sideend', source.side, this.dex.conditions.get(sideCondition).name, '[from] move: Cool Stream', '[of] ' + source);
+					success = true;
+				}
+			}
+			return success;
+		},
+		secondary: null,
+		target: "allies",
+		type: "Water",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
