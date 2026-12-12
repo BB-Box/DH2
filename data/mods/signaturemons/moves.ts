@@ -6108,6 +6108,27 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Fighting",
 	},
+	ridethewind: {
+		num: 3170,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Ride The Wind",
+		desc: "The user summons a whirlwind that boosts the Speed stats of its allies for four turns, then flies away to switch places with a party Pokémon in waiting.",
+		shortDesc: "Doubles allies' Speed for 4 turns. User switches out.",
+		pp: 10,
+		priority: 0,
+		flags: {snatch: 1, metronome: 1, wind: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Tailwind", target);
+		},
+		sideCondition: 'tailwind',
+		selfSwitch: true,
+		secondary: null,
+		target: "allySide",
+		type: "Flying",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
