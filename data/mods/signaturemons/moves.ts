@@ -6085,6 +6085,29 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Steel",
 	},
+	//Conkeldurr
+	piledriver: {
+		num: 3169,
+		accuracy: 100,
+		basePower: 90,
+		category: "Physical",
+		name: "Piledriver",
+		desc: "The user crushes its target using the tools at its disposal. This may also leave the target with paralysis.",
+		shortDesc: "30% chance of Paralysis.",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, nonsky: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Hammer Arm", target);
+		},
+		secondary: {
+			chance: 30,
+			status: 'par',
+		},
+		target: "normal",
+		type: "Fighting",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
@@ -6186,7 +6209,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 	},
 	//Moves boosted against a target that used Minimize are defined inside the move itself
-	//For 'Poison Wheel', 'Iceberg Crash'
+	//For 'Poison Wheel', 'Iceberg Crash', 'Piledriver'
 	minimize: {
 		inherit: true,
 		condition: {
@@ -6195,7 +6218,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			onSourceModifyDamage(damage, source, target, move) {
 				const boostedMoves = [
 					'stomp', 'steamroller', 'bodyslam', 'flyingpress', 'dragonrush', 'heatcrash', 'heavyslam', 'maliciousmoonsault',
-					'poisonwheel', 'icebergcrash',
+					'poisonwheel', 'icebergcrash', 'piledriver',
 				];
 				if (boostedMoves.includes(move.id)) {
 					return this.chainModify(2);
@@ -6204,7 +6227,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			onAccuracy(accuracy, target, source, move) {
 				const boostedMoves = [
 					'stomp', 'steamroller', 'bodyslam', 'flyingpress', 'dragonrush', 'heatcrash', 'heavyslam', 'maliciousmoonsault',
-					'poisonwheel', 'icebergcrash',
+					'poisonwheel', 'icebergcrash', 'piledriver',
 				];
 				if (boostedMoves.includes(move.id)) {
 					return true;
