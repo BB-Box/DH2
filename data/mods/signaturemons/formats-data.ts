@@ -2442,7 +2442,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	cofagrigus: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	runerigus: {
 		tier: "Sign",

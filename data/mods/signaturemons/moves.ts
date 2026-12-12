@@ -5282,10 +5282,9 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Curse", target);
 		},
-		onTryHit(target) {
+		onTryImmunity(target, source) {
 			if (target.ability === 'wanderingspirit') {
-				this.add('-immune', target);
-				return null;
+				return false;
 			}
 		},
 		secondary: null,
@@ -6168,6 +6167,37 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		secondary: {}, // Sheer Force-boosted
 		target: "normal",
 		type: "Dark",
+	},
+	//Cofagrigus
+	necromancy: {
+		num: 3172,
+		accuracy: 100,
+		basePower: 100,
+		category: "Special",
+		name: "Necromancy",
+		desc: "The user unleashes an powerful curse, damaging all surrounding Pokémon with the Mummy Ability and draining their HP. This may also lower their Special Defense.",
+		shortDesc: "Hits all adjacent targets with Mummy and 50% chance of SpD-1. Heals user for 50% damage.",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, heal: 1, metronome: 1},
+		drain: [1, 2],
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Dark Pulse", target);
+		},
+		onTryImmunity(target, source) { // Targets without the Mummy ability are immune
+			if (target.ability !== 'mummy') {
+				return false;
+			}
+		},
+		secondary: {
+			chance: 50,
+			boosts: {
+				spd: 1,
+			},
+		},
+		target: "allAdjacent",
+		type: "Ghost",
 	},
 	//Signature moves remixed
 	//Raticate
