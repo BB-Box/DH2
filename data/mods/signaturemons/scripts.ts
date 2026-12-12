@@ -181,6 +181,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('pyromancy', 'delphox');
 		addMove('topple', 'diggersby');
 		addMove('airstrike', 'talonflame');
+		addMove('powder', 'vivillon');
 		addMove('magicgarden', 'florges');
 		addMove('haymaker', 'pangoro');
 		addMove('mysticshield', 'meowstic');

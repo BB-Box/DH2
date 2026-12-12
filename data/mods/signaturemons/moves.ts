@@ -6149,6 +6149,37 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			accuracy: -1,
 		},
 	},
+	//Vivillon
+	powder: {
+		inherit: true,
+		desc: "The user covers the target in a combustible powder. If the target uses or is damaged by a Fire-type move, the powder explodes and damages the target.",
+		shortDesc: "Inflicts Powder: Damages target that is hit by or attempts a Fire type move (once per turn).",
+		volatileStatus: 'powder',
+		condition: {
+			duration: 1,
+			onStart(target) {
+				this.add('-singleturn', target, 'Powder');
+			},
+			onAfterMoveSecondary(target, source, move) {
+				if (!target.hp) return;
+				if (target.isActive && move.type === 'Fire') {
+					this.add('-activate', target, 'move: Powder');
+					this.damage(this.clampIntRange(Math.round(target.maxhp / 4), 1));
+					target.removeVolatile('powder');
+				}
+			},
+			onTryMovePriority: -1,
+			onTryMove(pokemon, target, move) {
+				if (move.type === 'Fire') {
+					this.add('-activate', pokemon, 'move: Powder');
+					this.damage(this.clampIntRange(Math.round(pokemon.maxhp / 4), 1));
+					this.attrLastMove('[still]');
+					pokemon.removeVolatile('powder');
+					return false;
+				}
+			},
+		},
+	},
 	//Old moves remixed (for technicality)
 	//[Heal block] status is defined in the 'Heal Block' move, so the duration of the status effect is set inside the move itself
 	//For 'Secret Thorns'
