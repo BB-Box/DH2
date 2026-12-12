@@ -19,11 +19,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			pokemon.addVolatile('truant');
 		},
 	},
-	//Damp: includes new explosive moves (Burning Will, Electroblast, Pollen Burst, Seek and Destroy)
+	//Damp: includes new explosive moves (Burning Will, Electroblast, Pollen Burst, Seek and Destroy, Stink Bomb)
 	damp: {
 		inherit: true,
 		onAnyTryMove(target, source, effect) {
-			if (['burningwill', 'electroblast', 'explosion', 'mindblown', 'mistyexplosion', 'pollenburst', 'seekanddestroy', 'selfdestruct'].includes(effect.id)) {
+			if (['burningwill', 'electroblast', 'explosion', 'mindblown', 'mistyexplosion', 'pollenburst', 'seekanddestroy', 'selfdestruct', 'stinkbomb'].includes(effect.id)) {
 				this.attrLastMove('[still]');
 				this.add('cant', this.effectState.target, 'ability: Damp', effect, '[of] ' + target);
 				return false;
@@ -111,6 +111,39 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 					const effectHolder = this.effectState.target;
 					this.add('-block', target, 'ability: Aroma Veil', '[of] ' + effectHolder);
 				}
+				return null;
+			}
+		},
+	},
+	//Anticipation: immune to Stink Bomb
+	anticipation: {
+		inherit: true,
+		onTryHit(pokemon, target, move) {
+			if (move.id === 'stinkbomb') {
+				this.add('-message', `${pokemon.name} takes cover to avoid the Stink Bomb!`);
+				this.add('-immune', pokemon, '[from] ability: Anticipation');
+				return null;
+			}
+		},
+	},
+	//Lingering Aroma: immune to Stink Bomb
+	lingeringaroma: {
+		inherit: true,
+		onTryHit(pokemon, target, move) {
+			if (move.id === 'stinkbomb') {
+				this.add('-immune', pokemon, '[from] ability: Lingering Aroma');
+				this.add('-message', `${pokemon.name}'s fragrance cancels out the smell of the Stink Bomb!`);
+				return null;
+			}
+		},
+	},
+	//Stench: immune to Stink Bomb
+	stench: {
+		inherit: true,
+		onTryHit(pokemon, target, move) {
+			if (move.id === 'stinkbomb') {
+				this.add('-immune', pokemon, '[from] ability: Stench');
+				this.add('-message', `${pokemon.name}'s fragrance cancels out thesmell of the Stink Bomb!`);
 				return null;
 			}
 		},

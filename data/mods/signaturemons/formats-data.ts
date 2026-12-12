@@ -2463,7 +2463,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	garbodor: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	/*garbodorgmax: {
 		tier: "NoSign",

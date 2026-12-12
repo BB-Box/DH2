@@ -6199,6 +6199,35 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "allAdjacent",
 		type: "Ghost",
 	},
+	//Garbodor
+	stinkbomb: {
+		num: 3173,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		name: "Stink Bomb",
+		desc: "The user throws a explosive made of filth and trash at its target. This move's power is boosted more than usual if it's a supereffective hit.",
+		shortDesc: "BP*1.3 if super effective.",
+		pp: 5,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Sludge Bomb", target);
+		},
+		// Immunities through abilities are handled withing each ability.
+		// To improve(?): add a funny message before the move goes off (i.e. Chilly Reception)
+		onBasePower(basePower, source, target, move) {
+			if (target.runEffectiveness(move) > 0) {
+				// Placeholder
+				this.debug(`Stink Bomb super effective buff`);
+				return this.chainModify([5461, 4096]);
+			}
+		},
+		secondary: null,
+		target: "normal",
+		type: "Poison",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

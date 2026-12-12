@@ -172,6 +172,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('burningwill', ['darmanitan', 'darmanitangalar']);
 		addMove('holdup', 'scrafty');
 		addMove('necromancy', 'cofagrigus');
+		addMove('stinkbomb', 'garbodor');
 		addMove('psychocrush', 'reuniclus');
 		addMove('armorlance', 'escavalier');
 		addMove('exhaustion', 'eelektross');
