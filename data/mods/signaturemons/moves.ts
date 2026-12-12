@@ -5997,6 +5997,34 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Grass",
 	},
+	//Simisear
+	slickfire: {
+		num: 3166,
+		accuracy: 95,
+		basePower: 60,
+		category: "Special",
+		name: "Slick Fire",
+		desc: "The user scatters mysterious embers on opposing Pokémon to damage them. This move prevents the targets from repeating moves and has a chance of burning them.",
+		shortDesc: "Hits all foes. Inflicts Torment. 30% chance to Burn.",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Ember", target);
+		},
+		secondaries: [
+			{
+				chance: 30,
+				status: 'brn',
+			}, {
+				chance: 100,
+				volatileStatus: 'torment',
+			},
+		],
+		target: "allAdjacentFoes",
+		type: "Fire",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
