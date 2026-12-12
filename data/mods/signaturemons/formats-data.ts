@@ -2252,7 +2252,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	simisage: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	pansear: {
 		tier: "NoSign",

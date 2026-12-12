@@ -5973,6 +5973,30 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Dark",
 	},
+	//Simisage
+	wildleaf: {
+		num: 3165,
+		accuracy: 100,
+		basePower: 75,
+		category: "Physical",
+		name: "Wild Leaf",
+		desc: "After using this unruly move, the user taunts the target, preventing them from using Status moves for three turns. It has a high chance of landing a critical hit.",
+		shortDesc: "High critical hit ratio. Target is Taunted.",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		critRatio: 2,
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Vine Whip", target);
+		},
+		secondary: {
+			chance: 100,
+			volatileStatus: 'taunt',
+		},
+		target: "normal",
+		type: "Grass",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
