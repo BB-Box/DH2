@@ -432,6 +432,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseStats: {hp: 90, atk: 85, def: 50, spa: 140, spd: 130, spe: 85},
 		abilities: {0: "Snow Warning", 1: "Refrigerate", H: "Rattled"},
 		weightkg: 50,
+		//Egg group listed here so the Snowgrave easter egg won't break.
+		eggGroups: ["Undiscovered"],
 	},
 	queendelta: {
 		num: -44,
@@ -626,7 +628,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseStats: {hp: 100, atk: 130, def: 90, spa: 80, spd: 90, spe: 110},
 		abilities: {0: "Savage Roar"},
 		weightkg: 122.5,
-		cosmeticFormes: ["Roaring Knight-Advent"],
+		cosmeticFormes: ["Roaring Knight"],
 	},
 	friend: {
 		num: -59,
@@ -892,7 +894,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		name: "Aerokota",
 		types: ["Ground", "Fighting"],
 		gender: "N",
-		baseStats: {hp: 90, atk: 125, def: 70, spa: 100, spd: 70, spe: 70},
+		baseStats: {hp: 70, atk: 125, def: 70, spa: 100, spd: 70, spe: 70},
 		abilities: {0: "Floral Ambush"},
 		otherFormes: ["Aerokota-Shielded"],
 		formeOrder: ["Aerokota", "Aerokota-Shielded"],
@@ -906,7 +908,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		forme: "Shielded",
 		types: ["Ground", "Fighting"],
 		gender: "N",
-		baseStats: {hp: 90, atk: 75, def: 145, spa: 50, spd: 145, spe: 20},
+		baseStats: {hp: 70, atk: 75, def: 145, spa: 50, spd: 145, spe: 20},
 		abilities: {0: "Floral Ambush"},
 		weightkg: 300.2,
 	},
@@ -1013,6 +1015,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseSpecies: "Flowery",
 		forme: "Omega",
 		types: ["Grass", "Fighting"],
+		gender: "M",
 		baseStats: {hp: 110, atk: 170, def: 90, spa: 73, spd: 95, spe: 142},
 		abilities: {0: "Blossom Boost"},
 		weightkg: 81.6,
@@ -1058,7 +1061,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseStats: {hp: 70, atk: 92, def: 115, spa: 98, spd: 130, spe: 75},
 		abilities: {0: "Hospitality", H: "Dark Aura"},
 		weightkg: 65,
-		cosmeticFormes: ["Ralsei-Hatted"],
+		cosmeticFormes: ["Ralsei"],
 	},
 	froggit: {
 		num: -100,
