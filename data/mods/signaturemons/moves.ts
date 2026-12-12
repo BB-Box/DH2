@@ -6059,6 +6059,32 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "allies",
 		type: "Water",
 	},
+	//Excadrill
+	drilldozer: {
+		num: 3168,
+		accuracy: 100,
+		basePower: 120,
+		category: "Physical",
+		name: "Drill Dozer",
+		desc: "The user rotates at high speed and spin-charges onto the target. This also damages the user quite a lot and may reduce the target's Defense.",
+		shortDesc: "10% chance of Def-1 to target. 33% Recoil damage.",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Smart Strike", target);
+		},
+		recoil: [33, 100],
+		secondary: {
+			chance: 10,
+			boosts: {
+				def: -1,
+			},
+		},
+		target: "normal",
+		type: "Steel",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

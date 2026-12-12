@@ -161,6 +161,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('wildleaf', 'simisage');
 		addMove('slickfire', 'simisear');
 		addMove('coolstream', 'simipour');
+		addMove('drilldozer', 'excadrill');
 		addMove('audiotherapy', 'audino');
 		addMove('tailormade', 'leavanny');
 		addMove('poisonwheel', 'scolipede');
