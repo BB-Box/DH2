@@ -6251,6 +6251,29 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "allAdjacent",
 		type: "Ice",
 	},
+	//Emolga
+	flyingsparks: {
+		num: 3175,
+		accuracy: 95,
+		basePower: 50,
+		category: "Special",
+		name: "Flying Sparks",
+		desc: "The user scatters electric sparks on opposing Pokémon to damage them. This move has a high chance of paralysing its targets.",
+		shortDesc: "Hits all foes. 50% chance of Paralysis.",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Shock Wave", target);
+		},
+		secondary: {
+			chance: 50,
+			status: 'par',
+		},
+		target: "allAdjacentFoes",
+		type: "Electric",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

@@ -2533,7 +2533,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		//doublesTier: "(DUU)",
 	},
 	emolga: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	karrablast: {
 		tier: "NoSign",

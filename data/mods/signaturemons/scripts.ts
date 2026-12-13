@@ -175,6 +175,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('stinkbomb', 'garbodor');
 		addMove('psychocrush', 'reuniclus');
 		addMove('snowcannon', 'vanilluxe');
+		addMove('flyingsparks', 'emolga');
 		addMove('armorlance', 'escavalier');
 		addMove('exhaustion', 'eelektross');
 		addMove('iceclaw', 'beartic');
