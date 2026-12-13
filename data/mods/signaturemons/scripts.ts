@@ -178,6 +178,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('flyingsparks', 'emolga');
 		addMove('armorlance', 'escavalier');
 		addMove('exhaustion', 'eelektross');
+		addMove('soulfire', 'chandelure');
 		addMove('iceclaw', 'beartic');
 		addMove('frontguard', 'durant');
 		addMove('triplethreat', 'hydreigon');

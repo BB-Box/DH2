@@ -6274,6 +6274,36 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "allAdjacentFoes",
 		type: "Electric",
 	},
+	//Chandelure
+	soulfire: {
+		num: 3176,
+		accuracy: 100,
+		basePower: 50,
+		basePowerCallback(pokemon, target) {
+			let power = 50 + 50 * target.positiveBoosts();
+			if (power > 250) power = 250;
+			this.debug('BP: ' + power);
+			return power;
+		},
+		category: "Special",
+		name: "Soulfire",
+		desc: "This move gains power the more the target has powered up with stat changes, but these stat changes will be removed afterwards.",
+		shortDesc: "BP+50 for each stat boost on target (max: 250). Removes boosts to stats and crit chance.",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Inferno", target);
+		},
+		onHit(target) {
+			target.clearBoosts();
+			this.add('-clearboost', target);
+		},
+		secondary: null,
+		target: "normal",
+		type: "Fire",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
