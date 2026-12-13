@@ -6304,6 +6304,55 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Fire",
 	},
+	//Stunfisk
+	shocktrap: {
+		num: 3177,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Shock Trap",
+		desc: "After charging up, the user boosts the damage of its next Electric-type move. Making direct contact with the Pokémon while it's charging makes it lose focus, but results in paralysis for the attacker.",
+		shortDesc: "Charge at end of turn unless hit by contact. Paralyzes any Pokémon that makes contact.",
+		pp: 15,
+		priority: -3,
+		flags: {failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Spark", target);
+		},
+		priorityChargeCallback(pokemon) {
+			pokemon.addVolatile('shocktrap');
+		},
+		beforeMoveCallback(pokemon) {
+			if (pokemon.volatiles['shocktrap']?.lostFocus) {
+				this.add('cant', pokemon, 'Shock Trap', 'Shock Trap');
+				return true;
+			}
+		},
+		condition: {
+			duration: 1,
+			onStart(pokemon) {
+				this.add('-singleturn', pokemon, 'move: Shock Trap');
+			},
+			onHit(target, source, move) {
+				if (this.checkMoveMakesContact(move, source, target)) {
+					source.trySetStatus('par', target);
+					this.effectState.lostFocus = true;
+				}
+			},
+			onTryAddVolatile(status, pokemon) {
+				if (status.id === 'flinch') return null;
+			},
+		},
+		// FIXME: onMoveAborted(pokemon) {pokemon.removeVolatile('shocktrap')}, (taken from Beak Blast)
+		onAfterMove(pokemon) {
+			pokemon.removeVolatile('shocktrap');
+		},
+		volatileStatus: 'charge',
+		secondary: null,
+		target: "self",
+		type: "Electric",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
@@ -6655,7 +6704,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 	},
 	//Moves that visibly charge at the start of the turn and activate at the end of the turn have a specific check to make the move Instruct fail
-	//For 'Fake Branch', 'Armor Lance', 'Pyromancy'
+	//For 'Fake Branch', 'Armor Lance', 'Pyromancy', 'Shock Trap'
 	instruct: {
 		inherit: true,
 		onHit(target, source) {
@@ -6665,7 +6714,8 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			if (
 				lastMove.flags['failinstruct'] || lastMove.isZ || lastMove.isMax ||
 				lastMove.flags['charge'] || lastMove.flags['recharge'] ||
-				target.volatiles['beakblast'] || target.volatiles['focuspunch'] || target.volatiles['shelltrap'] || target.volatiles['fakebranch'] || target.volatiles['armorlance'] || target.volatiles['pyromancy'] ||
+				target.volatiles['beakblast'] || target.volatiles['focuspunch'] || target.volatiles['shelltrap'] || 
+				target.volatiles['fakebranch'] || target.volatiles['armorlance'] || target.volatiles['pyromancy'] || target.volatiles['shocktrap'] || 
 				(target.moveSlots[moveIndex] && target.moveSlots[moveIndex].pp <= 0)
 			) {
 				return false;
@@ -6680,7 +6730,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 	},
 	//The Charge effect is removed if the user uses any Electric move besides Charge, so other exceptions are defined within the move itself
-	//For 'Solar Charge', 'Thunder Charge'
+	//For 'Solar Charge', 'Thunder Charge', 'Shock Trap'
 	charge: {
 		inherit: true,
 		condition: {
@@ -6706,12 +6756,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 				}
 			},
 			onMoveAborted(pokemon, target, move) {
-				if (move.type === 'Electric' && !['charge', 'solarcharge', 'thundercharge'].includes(move.id)) {
+				if (move.type === 'Electric' && !['charge', 'solarcharge', 'thundercharge', 'shocktrap'].includes(move.id)) {
 					pokemon.removeVolatile('charge');
 				}
 			},
 			onAfterMove(pokemon, target, move) {
-				if (move.type === 'Electric' && !['charge', 'solarcharge', 'thundercharge'].includes(move.id)) {
+				if (move.type === 'Electric' && !['charge', 'solarcharge', 'thundercharge', 'shocktrap'].includes(move.id)) {
 					pokemon.removeVolatile('charge');
 				}
 			},

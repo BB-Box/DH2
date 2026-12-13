@@ -2634,7 +2634,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	stunfisk: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	stunfiskgalar: {
 		tier: "Sign",
