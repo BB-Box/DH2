@@ -6228,6 +6228,29 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Poison",
 	},
+	//Vanilluxe
+	snowcannon: {
+		num: 3174,
+		accuracy: 100,
+		basePower: 80,
+		category: "Special",
+		name: "Snow Cannon",
+		desc: "The user spins and projects snow everywhere around itself to attack. This may also freeze any Pokémon it hits.",
+		shortDesc: "Hits all adjacent targets. 20% chance of Freeze.",
+		pp: 15,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Powder Snow", target);
+		},
+		secondary: {
+			chance: 20,
+			status: 'frz',
+		},
+		target: "allAdjacent",
+		type: "Ice",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

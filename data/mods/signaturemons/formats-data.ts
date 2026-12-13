@@ -2523,7 +2523,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	vanilluxe: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	deerling: {
 		tier: "NoSign",
