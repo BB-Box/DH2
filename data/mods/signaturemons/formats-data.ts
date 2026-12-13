@@ -2879,7 +2879,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "Sign",
 	},
 	furfrou: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	espurr: {
 		tier: "NoSign",

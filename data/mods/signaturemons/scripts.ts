@@ -193,6 +193,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('powder', 'vivillon');
 		addMove('magicgarden', 'florges');
 		addMove('haymaker', 'pangoro');
+		addMove('poshparade', 'furfrou');
 		addMove('mysticshield', 'meowstic');
 		addMove('mysticforce', 'meowsticf');
 		addMove('revolution', 'malamar');

@@ -6373,6 +6373,50 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "randomNormal",
 		type: "Ghost",
 	},
+	//Furfrou
+	poshparade: {
+		num: 3179,
+		accuracy: 100,
+		basePower: 95,
+		category: "Physical",
+		name: "Posh Parade",
+		desc: "The user charges onto the target and strikes a pose. An elegant attack which behaves differently if Furfrou has been trimmed.",
+		shortDesc: "Trimmed Furfrou: 80 BP, Atk-2 & SpA-1 to target.",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Return", target);
+		},
+		onTry(source) {
+			if (source.species.name === 'Furfrou') {
+				return;
+			}
+			this.hint("Only a Pokemon whose form is Furfrou can use this move.");
+			this.attrLastMove('[still]');
+			this.add('-fail', source, 'move: Posh Parade');
+			this.add('-message', `${source.name} could not pull off the elegance of the move!`);
+			return null;
+		},
+		onModifyMove(move, pokemon) { // Trim check
+			const trimForm = ["Furfrou-Dandy", "Furfrou-Debutante", "Furfrou-Diamond", "Furfrou-Heart", "Furfrou-Kabuki", "Furfrou-La Reine", "Furfrou-Matron", "Furfrou-Pharaoh", "Furfrou-Star"];
+			if (trimForm.includes(pokemon.species.name)) {
+				move.basePower = 80;
+				move.secondaries = [];
+				move.secondaries.push({
+					chance: 100,
+					boosts: {
+						atk: -2,
+						spa: -1,
+					},
+				});
+			}
+		},
+		secondary: null,
+		target: "normal",
+		type: "Normal",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
