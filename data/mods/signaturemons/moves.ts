@@ -6353,6 +6353,26 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "self",
 		type: "Electric",
 	},
+	//Golurk
+	titanomachia: {
+		num: 3178,
+		accuracy: 100,
+		basePower: 120,
+		category: "Physical",
+		name: "Titanomachia",
+		desc: "A dangerous move that taps into an ancient power. The user cannot choose the target of this move.",
+		shortDesc: "Hits a random adjacent foe.",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, punch: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Dynamic Punch", target);
+		},
+		secondary: null,
+		target: "randomNormal",
+		type: "Ghost",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
