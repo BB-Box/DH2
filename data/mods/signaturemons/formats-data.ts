@@ -2904,7 +2904,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	aromatisse: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	swirlix: {
 		tier: "NoSign",

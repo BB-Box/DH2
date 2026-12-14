@@ -6417,6 +6417,48 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Normal",
 	},
+	//Aromatisse
+	heavyperfume: {
+		num: 3180,
+		accuracy: 90,
+		basePower: 60,
+		category: "Special",
+		name: "Heavy Perfume",
+		desc: "The user vaporizes a mystical perfume that sticks and causes the target's Sp. Atk. stat to drop each turn for three turns.",
+		shortDesc: "SpA-1 on target each turn for 3 turns.",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Aromatic Mist", target);
+		},
+		condition: {
+			noCopy: true,
+			duration: 4,
+			onStart(pokemon) {
+				this.add('-start', pokemon, 'Heavy Perfume');
+			},
+			onUpdate(pokemon) {
+				if (this.effectState.source && !this.effectState.source.isActive) {
+					pokemon.removeVolatile('heavyperfume');
+				}
+			},
+			onResidualOrder: 14,
+			onResidual(pokemon) {
+				this.boost({spa: -1}, pokemon, this.effectState.source);
+			},
+			onEnd(pokemon) {
+				this.add('-end', pokemon, 'Heavy Perfume', '[silent]');
+			},
+		},
+		secondary: {
+			chance: 100,
+			volatileStatus: 'heavyperfume',
+		},
+		target: "normal",
+		type: "Fairy",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
