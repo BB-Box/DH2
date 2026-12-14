@@ -197,6 +197,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('mysticshield', 'meowstic');
 		addMove('mysticforce', 'meowsticf');
 		addMove('heavyperfume', 'aromatisse');
+		addMove('sugarrush', 'slurpuff');
 		addMove('revolution', 'malamar');
 		addMove('waterbombshell', 'clawitzer');
 		addMove('solarcharge', 'heliolisk');

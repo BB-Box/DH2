@@ -6459,6 +6459,31 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Fairy",
 	},
+	//Slurpuff
+	sugarrush: {
+		num: 3181,
+		accuracy: 100,
+		basePower: 20,
+		category: "Physical",
+		name: "Sugar Rush",
+		desc: "The user launches itself onto its target to attack and leave a sweet scent that lowers its evasiveness. This move usually goes first.",
+		shortDesc: "Goes first. Lowers the target's Evasion by 1.",
+		pp: 10,
+		priority: 1,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Quick Attack", target);
+		},
+		secondary: {
+			chance: 100,
+			boosts: {
+				evasion: -1,
+			},
+		},
+		target: "normal",
+		type: "Fairy",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

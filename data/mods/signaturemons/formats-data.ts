@@ -2910,7 +2910,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	slurpuff: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	inkay: {
 		tier: "NoSign",
