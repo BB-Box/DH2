@@ -202,6 +202,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('waterbombshell', 'clawitzer');
 		addMove('solarcharge', 'heliolisk');
 		addMove('rexfang', 'tyrantrum');
+		addMove('whitewall', 'aurorus');
 		addMove('sparklyswirl', 'sylveon');
 		addMove('icebergcrash', 'avalugg');
 		addMove('killerwail', 'noivern');

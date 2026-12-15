@@ -2955,7 +2955,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "NoSign",
 	},
 	aurorus: {
-		tier: "NoSign",
+		tier: "Sign",
 	},
 	hawlucha: {
 		tier: "Sign",
