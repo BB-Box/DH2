@@ -6583,6 +6583,35 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "self",
 		type: "Electric",
 	},
+	//Goodra
+	slimebody: {
+		num: 3184,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Slime Body",
+		desc: "The user covers its or its ally's body with slime to greatly boost their Speed stat. However, this move also slightly lowers their Accuracy.",
+		shortDesc: "Spe+3 & Accuracy-1 on user or ally. Rain: No Acc. debuff.",
+		pp: 10,
+		priority: 0,
+		flags: {bypasssub: 1, allyanim: 1, snatch: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Sludge Bomb", target);
+		},
+		onModifyMove(move, pokemon, target) {
+			if (['raindance', 'primordialsea'].includes(target.effectiveWeather())) {
+				move.boosts = { spe: 3, };
+			}
+		},
+		boosts: {
+			spe: 3,
+			accuracy: -1,
+		},
+		secondary: null,
+		target: "adjacentAllyOrSelf",
+		type: "Poison",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

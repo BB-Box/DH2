@@ -205,6 +205,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('whitewall', 'aurorus');
 		addMove('sparklyswirl', 'sylveon');
 		addMove('radiosignal', 'dedenne');
+		addMove('slimebody', 'goodra');
 		addMove('icebergcrash', 'avalugg');
 		addMove('killerwail', 'noivern');
 
