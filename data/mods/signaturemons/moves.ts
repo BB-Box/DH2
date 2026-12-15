@@ -6545,6 +6545,44 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "self",
 		type: "Ice",
 	},
+	//Dedenne
+	radiosignal: {
+		num: 3183,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Radio Signal",
+		desc: "The user sends an electric wave then switches places with a party Pokémon. The replacing ally recieves the frequency and is granted a Speed boost.",
+		shortDesc: "User switches out. Speed+1 to replacement Pokémon.",
+		pp: 10,
+		priority: 0,
+		flags: {snatch: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Thunder Wave", target);
+		},
+		onTryHit(source) {
+			if (!this.canSwitch(source.side)) {
+				this.attrLastMove('[still]');
+				this.add('-fail', source);
+				return this.NOT_FAIL;
+			}
+		},
+		slotCondition: 'radiosignal',
+		condition: {
+			onSwap(target) {
+				if (!target.fainted && target.boosts.spe < 6) {
+					this.boost({spe: 1}, target);
+					this.add('-message', `${target.name} recieved the transmission!`);
+					target.side.removeSlotCondition(target, 'radiosignal');
+				}
+			},
+		},
+		selfSwitch: true,
+		secondary: null,
+		target: "self",
+		type: "Electric",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
