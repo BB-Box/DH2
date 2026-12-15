@@ -6636,6 +6636,44 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Ground",
 	},
+	//Crabominable
+	icefoam: {
+		num: 3186,
+		accuracy: 95,
+		basePower: 0,
+		category: "Status",
+		name: "Ice Foam",
+		desc: "The user throws icy bubbles to stop the target in its tracks and make it move last during the next turn.",
+		shortDesc: "Target moves last on following turn.",
+		pp: 15,
+		priority: 0,
+		flags: {protect: 1, reflectable: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Bubble Beam", target);
+		},
+		volatileStatus: 'icefoam',
+		condition: {
+			noCopy: true, // doesn't get copied by Baton Pass
+			duration: 2,
+			onFractionalPriority(priority, pokemon, target, move) {
+				//This unsures that the stall effect does not activate on the turn where Ice Foam is applied
+				if (pokemon.volatiles['icefoam'].duration === 1) {
+					return -0.1;
+				}
+			},
+			onStart(pokemon) {
+				this.add('-start', pokemon, 'move: Ice Foam');
+			},
+			onResidualOrder: 23,
+			onEnd(pokemon) {
+				this.add('-end', pokemon, 'move: Ice Foam', '[silent]');
+			},
+		},
+		secondary: null,
+		target: "normal",
+		type: "Ice",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

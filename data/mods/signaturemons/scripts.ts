@@ -211,6 +211,7 @@ export const Scripts: ModdedBattleScriptsData = {
 
 		//Gen 7
 		addMove('finaldeduction', 'gumshoos');
+		addMove('icefoam', 'crabominable');
 		addMove('aggravarock', ['lycanrocmidnight', 'lycanrocdusk']);
 		addMove('heavymud', 'mudsdale');
 		addMove('bubblelauncher', 'araquanid');
