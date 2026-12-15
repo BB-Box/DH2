@@ -5359,7 +5359,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		category: "Status",
 		name: "Bubble Launcher",
 		desc: "The user catches its foe in a web of bubbles, giving it a weakness to Water-type moves. If used on an ally, a friendly bubble will replace the target's Ability with Water Bubble instead.",
-		shortDesc: "Target gains Ice-type weakness. On Ally: Ability changes to Water Bubble.",
+		shortDesc: "Target gains Water-type weakness. On Ally: Ability changes to Water Bubble.",
 		pp: 10,
 		priority: 0,
 		flags: {protect: 1, reflectable: 1, mirror: 1, metronome: 1},
@@ -6612,6 +6612,30 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "adjacentAllyOrSelf",
 		type: "Poison",
 	},
+	//Mudsdale
+	heavymud: {
+		num: 3185,
+		accuracy: 100,
+		basePower: 0,
+		category: "Status",
+		name: "Heavy Mud",
+		desc: "The user spits a special mud that reduces the target's Speed and prevents it from remaining airborne.",
+		shortDesc: "Spe-2. Target becomes grounded. Can hit Sky-High.",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, reflectable: 1, mirror: 1, nonsky: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Mud Bomb", target);
+		},
+		volatileStatus: 'smackdown',
+		boosts: {
+			spe: -2,
+		},
+		secondary: null,
+		target: "normal",
+		type: "Ground",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola
@@ -6772,13 +6796,13 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 	},
 	//Moves that grants aerial invulnerability (Fly, Bounce, Sky Drop) have specific checks that need to be defined within the move itself
-	//For 'Air Strike'
+	//For 'Air Strike', 'Heavy Mud'
 	bounce: {
 		inherit: true,
 		condition: {
 			duration: 2,
 			onInvulnerability(target, source, move) {
-				if (['gust', 'twister', 'skyuppercut', 'thunder', 'hurricane', 'smackdown', 'thousandarrows', 'airstrike'].includes(move.id)) {
+				if (['gust', 'twister', 'skyuppercut', 'thunder', 'hurricane', 'smackdown', 'thousandarrows', 'airstrike', 'heavymud',].includes(move.id)) {
 					return;
 				}
 				return false;
@@ -6795,7 +6819,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		condition: {
 			duration: 2,
 			onInvulnerability(target, source, move) {
-				if (['gust', 'twister', 'skyuppercut', 'thunder', 'hurricane', 'smackdown', 'thousandarrows', 'airstrike'].includes(move.id)) {
+				if (['gust', 'twister', 'skyuppercut', 'thunder', 'hurricane', 'smackdown', 'thousandarrows', 'airstrike', 'heavymud',].includes(move.id)) {
 					return;
 				}
 				return false;
@@ -6840,7 +6864,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 				if (source === this.effectState.target && target === this.effectState.source) {
 					return;
 				}
-				if (['gust', 'twister', 'skyuppercut', 'thunder', 'hurricane', 'smackdown', 'thousandarrows', 'airstrike'].includes(move.id)) {
+				if (['gust', 'twister', 'skyuppercut', 'thunder', 'hurricane', 'smackdown', 'thousandarrows', 'airstrike', 'heavymud',].includes(move.id)) {
 					return;
 				}
 				return false;

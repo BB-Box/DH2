@@ -212,6 +212,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		//Gen 7
 		addMove('finaldeduction', 'gumshoos');
 		addMove('aggravarock', ['lycanrocmidnight', 'lycanrocdusk']);
+		addMove('heavymud', 'mudsdale');
 		addMove('bubblelauncher', 'araquanid');
 		addMove('bighug', 'bewear');
 		addMove('touchdown', 'passimian');
