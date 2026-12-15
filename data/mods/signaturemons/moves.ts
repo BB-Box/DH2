@@ -6674,6 +6674,36 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Ice",
 	},
+	//Incineroar
+	alolanwhip: {
+		num: 3187,
+		accuracy: 95,
+		basePower: 90,
+		category: "Physical",
+		name: "Alolan Whip",
+		desc: "The user throws the target on the ropes and follows-up with a wrestling move. This may also leave the target confused or unable to use sound moves.",
+		shortDesc: "40% chance to prevent sound moves (2 turns) or Confusion.",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Circle Throw", target);
+		},
+		secondary: {
+			chance: 40,
+			onHit(target, source) {
+				const result = this.random(2);
+				if (result === 0) {
+					target.addVolatile('confusion', source);
+				} else {
+					target.addVolatile('throatchop', source);
+				}
+			},
+		},
+		target: "normal",
+		type: "Dark",
+	},
 	//Signature moves remixed
 	//Raticate
 	//Raticate-Alola

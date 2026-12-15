@@ -210,6 +210,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		addMove('killerwail', 'noivern');
 
 		//Gen 7
+		addMove('alolanwhip', 'incineroar');
 		addMove('finaldeduction', 'gumshoos');
 		addMove('icefoam', 'crabominable');
 		addMove('aggravarock', ['lycanrocmidnight', 'lycanrocdusk']);
